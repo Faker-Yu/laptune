@@ -1,0 +1,6 @@
+time,speed,target_speed,saturated
+0.0,0.0,0.8,false
+0.1,0.3,0.8,false
+0.2,0.6,0.8,false
+0.3,0.75,0.8,false
+0.4,0.8,0.8,false

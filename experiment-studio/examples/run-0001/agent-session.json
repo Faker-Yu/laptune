@@ -1,0 +1,1145 @@
+{
+  "schema_version": "smart-car-offline-agent/v1",
+  "record_type": "AgentSession",
+  "run_id": "run-0001",
+  "stages": [
+    {
+      "schema_version": "smart-car-offline-agent/v1",
+      "stage": "trajectory",
+      "run_id": "run-0001",
+      "track_id": "s-bend",
+      "trajectory_layer_status": "unavailable",
+      "metrics": {
+        "lateral_error_rms": 0.011832159566199233,
+        "lateral_error_samples": 5,
+        "overhead_samples": 5,
+        "elapsed_s": 0.4,
+        "stop_reason": "completed",
+        "status": "completed"
+      },
+      "trajectory": [],
+      "allowed_inputs": [
+        "overhead/trajectory.csv",
+        "overhead/trajectory.json",
+        "metrics"
+      ],
+      "forbidden_inputs": [
+        "telemetry.csv",
+        "vision.csv",
+        "imu.csv",
+        "optimizer_result",
+        "sandbox_result",
+        "ground-truth.json"
+      ],
+      "authority": {
+        "offline_only": true,
+        "real_vehicle_action_allowed": false,
+        "network_access": "disabled",
+        "human_review_required": true,
+        "stage": "trajectory",
+        "scope": "offline_analysis_only"
+      }
+    },
+    {
+      "schema_version": "smart-car-offline-agent/v1",
+      "stage": "sensor_control",
+      "run_id": "run-0001",
+      "trajectory_stage": {
+        "schema_version": "smart-car-offline-agent/v1",
+        "stage": "trajectory",
+        "run_id": "run-0001",
+        "track_id": "s-bend",
+        "trajectory_layer_status": "unavailable",
+        "metrics": {
+          "lateral_error_rms": 0.011832159566199233,
+          "lateral_error_samples": 5,
+          "overhead_samples": 5,
+          "elapsed_s": 0.4,
+          "stop_reason": "completed",
+          "status": "completed"
+        },
+        "trajectory": [],
+        "allowed_inputs": [
+          "overhead/trajectory.csv",
+          "overhead/trajectory.json",
+          "metrics"
+        ],
+        "forbidden_inputs": [
+          "telemetry.csv",
+          "vision.csv",
+          "imu.csv",
+          "optimizer_result",
+          "sandbox_result",
+          "ground-truth.json"
+        ],
+        "authority": {
+          "offline_only": true,
+          "real_vehicle_action_allowed": false,
+          "network_access": "disabled",
+          "human_review_required": true,
+          "stage": "trajectory",
+          "scope": "offline_analysis_only"
+        }
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "建议补充 manifest.parent_run_id",
+          "建议补充 manifest.operator",
+          "建议补充 manifest.random_seed",
+          "未提供可选数据流：imu"
+        ],
+        "missing_series": [
+          "imu"
+        ],
+        "files": [
+          "telemetry.csv",
+          "vision.csv",
+          "overhead/trajectory.csv"
+        ],
+        "manifest": {
+          "run_id": "run-0001",
+          "timestamp": "2026-10-14T00:00:00+08:00",
+          "firmware_version": "synthetic",
+          "parameter_version": "synthetic-baseline",
+          "vehicle_profile_version": "uncalibrated",
+          "track_id": "s-bend",
+          "scenario_id": "synthetic-baseline",
+          "status": "completed",
+          "stop_reason": "completed",
+          "data_quality": {
+            "synthetic": true,
+            "time_sync": "known",
+            "overhead": "synthetic"
+          },
+          "parameter_snapshot": {
+            "steering.kp": 1.2,
+            "steering.kd": 0.1
+          }
+        },
+        "row_counts": {
+          "telemetry": 5,
+          "vision": 5,
+          "overhead": 5
+        },
+        "schema_version": "smart-car-offline/v1",
+        "quality": {
+          "status": "complete",
+          "block_optimizer": true,
+          "time_axes": {
+            "telemetry": {
+              "errors": [],
+              "intervals_s": [
+                0.1,
+                0.1,
+                0.09999999999999998,
+                0.10000000000000003
+              ],
+              "interval_mean_s": 0.1,
+              "interval_min_s": 0.09999999999999998,
+              "interval_max_s": 0.10000000000000003,
+              "coverage": null,
+              "time_start": 0.0,
+              "time_end": 0.4
+            },
+            "vision": {
+              "errors": [],
+              "intervals_s": [
+                0.1,
+                0.1,
+                0.09999999999999998,
+                0.10000000000000003
+              ],
+              "interval_mean_s": 0.1,
+              "interval_min_s": 0.09999999999999998,
+              "interval_max_s": 0.10000000000000003,
+              "coverage": null,
+              "time_start": 0.0,
+              "time_end": 0.4
+            },
+            "overhead": {
+              "errors": [],
+              "intervals_s": [
+                0.1,
+                0.1,
+                0.09999999999999998,
+                0.10000000000000003
+              ],
+              "interval_mean_s": 0.1,
+              "interval_min_s": 0.09999999999999998,
+              "interval_max_s": 0.10000000000000003,
+              "coverage": null,
+              "time_start": 0.0,
+              "time_end": 0.4
+            }
+          },
+          "marker": null
+        },
+        "optimizer_gate": {
+          "block_optimizer": true,
+          "status": "blocked",
+          "reasons": [
+            "legacy manifest 只允许读取，不允许优化"
+          ]
+        }
+      },
+      "metrics": {
+        "version": 1,
+        "run_id": "run-0001",
+        "elapsed_s": 0.4,
+        "speed_error_rms": 0.4318564576337837,
+        "speed_error_mean": -0.31,
+        "speed_error_samples": 5,
+        "speed_target_match_ratio": 1.0,
+        "lateral_error_rms": 0.011832159566199233,
+        "visual_error_rms": 0.019493588689617928,
+        "lateral_error_samples": 5,
+        "visual_error_samples": 5,
+        "visual_valid_ratio": 1.0,
+        "saturation_ratio": 0.0,
+        "overhead_samples": 5,
+        "telemetry_samples": 5,
+        "vision_samples": 5,
+        "stop_reason": "completed",
+        "status": "completed"
+      },
+      "data_quality": {
+        "synthetic": true,
+        "time_sync": "known",
+        "overhead": "synthetic"
+      },
+      "parameter_snapshot": {
+        "steering.kp": 1.2,
+        "steering.kd": 0.1
+      },
+      "firmware_snapshot": null,
+      "vehicle_profile": null,
+      "allowed_inputs": [
+        "manifest.json",
+        "telemetry.csv",
+        "vision.csv",
+        "imu.csv",
+        "overhead/trajectory.csv",
+        "parameters.json",
+        "vehicle-profile.json",
+        "firmware.json"
+      ],
+      "forbidden_inputs": [
+        "optimizer_result",
+        "sandbox_result",
+        "ground-truth.json"
+      ],
+      "authority": {
+        "offline_only": true,
+        "real_vehicle_action_allowed": false,
+        "network_access": "disabled",
+        "human_review_required": true,
+        "stage": "sensor_control",
+        "scope": "offline_analysis_only"
+      }
+    },
+    {
+      "schema_version": "smart-car-offline-agent/v1",
+      "stage": "decision",
+      "run_id": "run-0001",
+      "sensor_stage": {
+        "schema_version": "smart-car-offline-agent/v1",
+        "stage": "sensor_control",
+        "run_id": "run-0001",
+        "trajectory_stage": {
+          "schema_version": "smart-car-offline-agent/v1",
+          "stage": "trajectory",
+          "run_id": "run-0001",
+          "track_id": "s-bend",
+          "trajectory_layer_status": "unavailable",
+          "metrics": {
+            "lateral_error_rms": 0.011832159566199233,
+            "lateral_error_samples": 5,
+            "overhead_samples": 5,
+            "elapsed_s": 0.4,
+            "stop_reason": "completed",
+            "status": "completed"
+          },
+          "trajectory": [],
+          "allowed_inputs": [
+            "overhead/trajectory.csv",
+            "overhead/trajectory.json",
+            "metrics"
+          ],
+          "forbidden_inputs": [
+            "telemetry.csv",
+            "vision.csv",
+            "imu.csv",
+            "optimizer_result",
+            "sandbox_result",
+            "ground-truth.json"
+          ],
+          "authority": {
+            "offline_only": true,
+            "real_vehicle_action_allowed": false,
+            "network_access": "disabled",
+            "human_review_required": true,
+            "stage": "trajectory",
+            "scope": "offline_analysis_only"
+          }
+        },
+        "validation": {
+          "valid": true,
+          "errors": [],
+          "warnings": [
+            "建议补充 manifest.parent_run_id",
+            "建议补充 manifest.operator",
+            "建议补充 manifest.random_seed",
+            "未提供可选数据流：imu"
+          ],
+          "missing_series": [
+            "imu"
+          ],
+          "files": [
+            "telemetry.csv",
+            "vision.csv",
+            "overhead/trajectory.csv"
+          ],
+          "manifest": {
+            "run_id": "run-0001",
+            "timestamp": "2026-10-14T00:00:00+08:00",
+            "firmware_version": "synthetic",
+            "parameter_version": "synthetic-baseline",
+            "vehicle_profile_version": "uncalibrated",
+            "track_id": "s-bend",
+            "scenario_id": "synthetic-baseline",
+            "status": "completed",
+            "stop_reason": "completed",
+            "data_quality": {
+              "synthetic": true,
+              "time_sync": "known",
+              "overhead": "synthetic"
+            },
+            "parameter_snapshot": {
+              "steering.kp": 1.2,
+              "steering.kd": 0.1
+            }
+          },
+          "row_counts": {
+            "telemetry": 5,
+            "vision": 5,
+            "overhead": 5
+          },
+          "schema_version": "smart-car-offline/v1",
+          "quality": {
+            "status": "complete",
+            "block_optimizer": true,
+            "time_axes": {
+              "telemetry": {
+                "errors": [],
+                "intervals_s": [
+                  0.1,
+                  0.1,
+                  0.09999999999999998,
+                  0.10000000000000003
+                ],
+                "interval_mean_s": 0.1,
+                "interval_min_s": 0.09999999999999998,
+                "interval_max_s": 0.10000000000000003,
+                "coverage": null,
+                "time_start": 0.0,
+                "time_end": 0.4
+              },
+              "vision": {
+                "errors": [],
+                "intervals_s": [
+                  0.1,
+                  0.1,
+                  0.09999999999999998,
+                  0.10000000000000003
+                ],
+                "interval_mean_s": 0.1,
+                "interval_min_s": 0.09999999999999998,
+                "interval_max_s": 0.10000000000000003,
+                "coverage": null,
+                "time_start": 0.0,
+                "time_end": 0.4
+              },
+              "overhead": {
+                "errors": [],
+                "intervals_s": [
+                  0.1,
+                  0.1,
+                  0.09999999999999998,
+                  0.10000000000000003
+                ],
+                "interval_mean_s": 0.1,
+                "interval_min_s": 0.09999999999999998,
+                "interval_max_s": 0.10000000000000003,
+                "coverage": null,
+                "time_start": 0.0,
+                "time_end": 0.4
+              }
+            },
+            "marker": null
+          },
+          "optimizer_gate": {
+            "block_optimizer": true,
+            "status": "blocked",
+            "reasons": [
+              "legacy manifest 只允许读取，不允许优化"
+            ]
+          }
+        },
+        "metrics": {
+          "version": 1,
+          "run_id": "run-0001",
+          "elapsed_s": 0.4,
+          "speed_error_rms": 0.4318564576337837,
+          "speed_error_mean": -0.31,
+          "speed_error_samples": 5,
+          "speed_target_match_ratio": 1.0,
+          "lateral_error_rms": 0.011832159566199233,
+          "visual_error_rms": 0.019493588689617928,
+          "lateral_error_samples": 5,
+          "visual_error_samples": 5,
+          "visual_valid_ratio": 1.0,
+          "saturation_ratio": 0.0,
+          "overhead_samples": 5,
+          "telemetry_samples": 5,
+          "vision_samples": 5,
+          "stop_reason": "completed",
+          "status": "completed"
+        },
+        "data_quality": {
+          "synthetic": true,
+          "time_sync": "known",
+          "overhead": "synthetic"
+        },
+        "parameter_snapshot": {
+          "steering.kp": 1.2,
+          "steering.kd": 0.1
+        },
+        "firmware_snapshot": null,
+        "vehicle_profile": null,
+        "allowed_inputs": [
+          "manifest.json",
+          "telemetry.csv",
+          "vision.csv",
+          "imu.csv",
+          "overhead/trajectory.csv",
+          "parameters.json",
+          "vehicle-profile.json",
+          "firmware.json"
+        ],
+        "forbidden_inputs": [
+          "optimizer_result",
+          "sandbox_result",
+          "ground-truth.json"
+        ],
+        "authority": {
+          "offline_only": true,
+          "real_vehicle_action_allowed": false,
+          "network_access": "disabled",
+          "human_review_required": true,
+          "stage": "sensor_control",
+          "scope": "offline_analysis_only"
+        }
+      },
+      "plan": {
+        "schema_version": "smart-car-offline/v1",
+        "record_type": "DiagnosisReport",
+        "report_id": "diagnosis-01159a79b874",
+        "run_ids": [
+          "run-0001"
+        ],
+        "created_at": "2026-10-14T00:00:00+08:00",
+        "diagnosis_level": "data_quality",
+        "trajectory_layer_status": "unavailable",
+        "primary_hypothesis": {
+          "id": "H0",
+          "statement": "数据不完整，当前不具备安全数值优化条件",
+          "category": "data",
+          "prior": "protocol_gate",
+          "supporting_evidence": [
+            "存在必需文件、字段或数据流缺失"
+          ],
+          "contradicting_evidence": [],
+          "confidence": 0.95,
+          "status": "blocking"
+        },
+        "alternative_hypotheses": [
+          {
+            "id": "H2",
+            "statement": "记录或时间对齐问题造成当前现象，而非控制参数本身",
+            "category": "data",
+            "prior": "offline_observation",
+            "supporting_evidence": [],
+            "contradicting_evidence": [
+              "当前没有足够的对齐残差证据"
+            ],
+            "confidence": 0.25,
+            "status": "to_be_tested"
+          }
+        ],
+        "evidence": [
+          {
+            "type": "local_artifact",
+            "path": "telemetry.csv",
+            "quality": "offline_observed",
+            "supports": [],
+            "weakens": []
+          },
+          {
+            "type": "local_artifact",
+            "path": "vision.csv",
+            "quality": "offline_observed",
+            "supports": [],
+            "weakens": []
+          },
+          {
+            "type": "local_artifact",
+            "path": "overhead/trajectory.csv",
+            "quality": "offline_observed",
+            "supports": [],
+            "weakens": []
+          },
+          {
+            "source": "computed_metrics",
+            "observation": "俯拍横向误差 RMS=0.011832159566199233",
+            "measurement": null,
+            "unit": "unspecified",
+            "quality": "offline_verified",
+            "supports": [],
+            "weakens": []
+          }
+        ],
+        "missing_data": [
+          {
+            "field": "parameters.json",
+            "reason": "缺少 parameters.json",
+            "impact": "无法确认当前参数快照、参数边界和回滚版本",
+            "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+            "blocking_decision": "禁止接受候选或修改控制结构"
+          },
+          {
+            "field": "vehicle-profile.json",
+            "reason": "缺少 vehicle-profile.json",
+            "impact": "无法确认仿真或历史实验使用的车辆配置",
+            "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+            "blocking_decision": "禁止接受候选或修改控制结构"
+          },
+          {
+            "field": "firmware.json",
+            "reason": "缺少 firmware.json",
+            "impact": "无法确认当前控制结构和固件实现版本",
+            "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+            "blocking_decision": "禁止接受候选或修改控制结构"
+          },
+          {
+            "field": "imu",
+            "reason": "未提供 imu 数据流",
+            "impact": "无法确认本轮数据是否足以支持因果判断",
+            "workaround": "保留原始记录，补齐对应文件或字段后重算指标",
+            "blocking_decision": "禁止直接接受参数候选或修改控制结构"
+          }
+        ],
+        "recommended_action": {
+          "type": "blocked_pending_data",
+          "priority": "high",
+          "objective": "补齐或确认缺失数据对当前判断的影响",
+          "scope": "offline_only",
+          "variables": [],
+          "keep_fixed": [],
+          "reason": "数据质量门控未通过"
+        },
+        "optimizer_request": null,
+        "candidate_parameters": [],
+        "expected_change": [],
+        "stop_conditions": [
+          "数据完整率低于阈值时停止并标记 blocked",
+          "视觉或轨迹置信度过低时停止并保留原始数据",
+          "输出持续饱和时停止候选",
+          "候选违反参数边界时拒绝候选",
+          "结果不可重复时回滚到基线"
+        ],
+        "rollback_config": {
+          "baseline_parameter_version": "synthetic-baseline",
+          "baseline_vehicle_profile_version": "uncalibrated",
+          "restore_files": [],
+          "reason": "候选仅限离线分析，未经过人工审核不得写入车辆",
+          "human_review_required": true
+        },
+        "confidence_basis": {
+          "observed": [
+            "俯拍横向误差 RMS=0.011832159566199233"
+          ],
+          "inferred": [
+            "数据不完整，当前不具备安全数值优化条件"
+          ],
+          "proposed": [
+            "补齐或确认缺失数据对当前判断的影响"
+          ],
+          "uncertainty": [
+            "该记录由离线规则生成，不是统计置信区间",
+            "没有实车验证，不得把仿真或经验当作因果证明"
+          ]
+        },
+        "references": [
+          {
+            "id": "THEORY-DISCRETE",
+            "role": "theory_guidance",
+            "topic": "discrete-control",
+            "path": "knowledge/theory/discrete-control.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 2,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "不能用低频遥测替代控制周期，也不能把接收间隔当作物理采样周期。"
+          },
+          {
+            "id": "THEORY-IDENTIFICATION",
+            "role": "theory_guidance",
+            "topic": "system-identification",
+            "path": "knowledge/theory/system-identification.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 2,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "一次拟合不能证明唯一真实物理参数，必须用留出数据检查预测。"
+          },
+          {
+            "id": "THEORY-PID",
+            "role": "theory_guidance",
+            "topic": "pid",
+            "path": "knowledge/theory/pid.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 2,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "必须同时核对公式、采样周期、误差单位、输出单位和下游限幅。"
+          },
+          {
+            "id": "EXPERIENCE-COMPETITION",
+            "role": "experience_guidance",
+            "topic": "competition-practice",
+            "path": "knowledge/experience/competition-practice.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 1,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "比赛经验主要用于排查顺序和实验设计，不是当前车规律。"
+          },
+          {
+            "id": "EXPERIENCE-SLIP",
+            "role": "experience_guidance",
+            "topic": "wheel-slip",
+            "path": "knowledge/experience/wheel-slip.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 1,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "没有独立位移/速度参考时只能报告不一致，不能确认打滑。"
+          },
+          {
+            "id": "EXPERIENCE-STRAIGHT",
+            "role": "experience_guidance",
+            "topic": "straight-line",
+            "path": "knowledge/experience/straight-line.md",
+            "selection_reason": "与 data_quality / blocked_pending_data 相关",
+            "match_score": 1,
+            "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+            "limitation": "直道现象具有多原因，不能看到蛇形就直接降低 P。"
+          }
+        ],
+        "knowledge_layers": {
+          "theory": [],
+          "experience": [],
+          "vehicle_fact": [
+            {
+              "field": "run_id",
+              "value": "run-0001",
+              "source": "manifest",
+              "authority": "offline_observed"
+            },
+            {
+              "field": "track_id",
+              "value": "s-bend",
+              "source": "manifest",
+              "authority": "offline_observed"
+            },
+            {
+              "field": "scenario_id",
+              "value": "synthetic-baseline",
+              "source": "manifest",
+              "authority": "offline_observed"
+            },
+            {
+              "field": "parameter_version",
+              "value": "synthetic-baseline",
+              "source": "manifest",
+              "authority": "offline_observed"
+            },
+            {
+              "field": "vehicle_profile_version",
+              "value": "uncalibrated",
+              "source": "manifest",
+              "authority": "offline_observed"
+            },
+            {
+              "field": "firmware_version",
+              "value": "synthetic",
+              "source": "manifest",
+              "authority": "offline_observed"
+            }
+          ],
+          "hypothesis": [
+            {
+              "id": "H0",
+              "statement": "数据不完整，当前不具备安全数值优化条件",
+              "category": "data",
+              "status": "blocking",
+              "confidence": 0.95
+            },
+            {
+              "id": "H2",
+              "statement": "记录或时间对齐问题造成当前现象，而非控制参数本身",
+              "category": "data",
+              "status": "to_be_tested",
+              "confidence": 0.25
+            }
+          ],
+          "simulation_result": []
+        },
+        "authority": {
+          "real_vehicle_action_allowed": false,
+          "requires_human_review": true,
+          "offline_only": true
+        },
+        "optimizer_review": {
+          "status": "not_requested",
+          "accepted_candidates": [],
+          "rejected_candidates": [],
+          "reason": "当前诊断未通过优化器调用门"
+        },
+        "sandbox_review": {
+          "status": "unavailable",
+          "basis": "none",
+          "decision_weight": "none",
+          "supports": [],
+          "contradicts": [],
+          "missing": [
+            "sandbox_result"
+          ],
+          "reason": "当前没有提供沙盒候选或对照结果",
+          "real_vehicle_validation": false
+        },
+        "next_experiment": {
+          "experiment_id": "offline-next-run-0001",
+          "stage": "data_repair",
+          "purpose": "补齐当前动作所依赖的数据、版本、单位或时间信息",
+          "fixed_variables": [],
+          "changed_variables": [],
+          "candidate_parameters": [],
+          "required_channels": [
+            "manifest",
+            "parameter_snapshot",
+            "metrics",
+            "data_quality"
+          ],
+          "metrics": [
+            "completion_status",
+            "lateral_error_rms",
+            "speed_error_rms",
+            "saturation_ratio",
+            "data_quality"
+          ],
+          "expected_observation": "缺失字段补齐后，报告状态能够从 BLOCKED/NEED_DATA 重新评估",
+          "sandbox_status": "unavailable",
+          "stop_conditions": [
+            "数据完整率低于阈值时停止并标记 blocked",
+            "视觉或轨迹置信度过低时停止并保留原始数据",
+            "输出持续饱和时停止候选",
+            "候选违反参数边界时拒绝候选",
+            "结果不可重复时回滚到基线"
+          ],
+          "rollback_config": {
+            "baseline_parameter_version": "synthetic-baseline",
+            "baseline_vehicle_profile_version": "uncalibrated",
+            "restore_files": [],
+            "reason": "候选仅限离线分析，未经过人工审核不得写入车辆",
+            "human_review_required": true
+          },
+          "basis": {
+            "theory_and_experience_are_guidance": true,
+            "optimizer_review": "not_requested",
+            "sandbox_review": "unavailable"
+          },
+          "status": "offline_plan_only",
+          "human_review_required": true
+        },
+        "pipeline": [
+          "DATA_CHECK",
+          "TRAJECTORY",
+          "SENSOR_CONTROL",
+          "EXPERIMENT",
+          "OPTIMIZER_OPTIONAL",
+          "CANDIDATE_REVIEW",
+          "SANDBOX_REVIEW",
+          "ARCHIVE"
+        ]
+      },
+      "optimizer_input_allowed": false,
+      "sandbox_input_allowed": true,
+      "forbidden_inputs": [
+        "ground-truth.json"
+      ],
+      "authority": {
+        "offline_only": true,
+        "real_vehicle_action_allowed": false,
+        "network_access": "disabled",
+        "human_review_required": true,
+        "stage": "decision",
+        "scope": "offline_analysis_only"
+      }
+    }
+  ],
+  "decision": {
+    "schema_version": "smart-car-offline/v1",
+    "record_type": "DiagnosisReport",
+    "report_id": "diagnosis-01159a79b874",
+    "run_ids": [
+      "run-0001"
+    ],
+    "created_at": "2026-10-14T00:00:00+08:00",
+    "diagnosis_level": "data_quality",
+    "trajectory_layer_status": "unavailable",
+    "primary_hypothesis": {
+      "id": "H0",
+      "statement": "数据不完整，当前不具备安全数值优化条件",
+      "category": "data",
+      "prior": "protocol_gate",
+      "supporting_evidence": [
+        "存在必需文件、字段或数据流缺失"
+      ],
+      "contradicting_evidence": [],
+      "confidence": 0.95,
+      "status": "blocking"
+    },
+    "alternative_hypotheses": [
+      {
+        "id": "H2",
+        "statement": "记录或时间对齐问题造成当前现象，而非控制参数本身",
+        "category": "data",
+        "prior": "offline_observation",
+        "supporting_evidence": [],
+        "contradicting_evidence": [
+          "当前没有足够的对齐残差证据"
+        ],
+        "confidence": 0.25,
+        "status": "to_be_tested"
+      }
+    ],
+    "evidence": [
+      {
+        "type": "local_artifact",
+        "path": "telemetry.csv",
+        "quality": "offline_observed",
+        "supports": [],
+        "weakens": []
+      },
+      {
+        "type": "local_artifact",
+        "path": "vision.csv",
+        "quality": "offline_observed",
+        "supports": [],
+        "weakens": []
+      },
+      {
+        "type": "local_artifact",
+        "path": "overhead/trajectory.csv",
+        "quality": "offline_observed",
+        "supports": [],
+        "weakens": []
+      },
+      {
+        "source": "computed_metrics",
+        "observation": "俯拍横向误差 RMS=0.011832159566199233",
+        "measurement": null,
+        "unit": "unspecified",
+        "quality": "offline_verified",
+        "supports": [],
+        "weakens": []
+      }
+    ],
+    "missing_data": [
+      {
+        "field": "parameters.json",
+        "reason": "缺少 parameters.json",
+        "impact": "无法确认当前参数快照、参数边界和回滚版本",
+        "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+        "blocking_decision": "禁止接受候选或修改控制结构"
+      },
+      {
+        "field": "vehicle-profile.json",
+        "reason": "缺少 vehicle-profile.json",
+        "impact": "无法确认仿真或历史实验使用的车辆配置",
+        "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+        "blocking_decision": "禁止接受候选或修改控制结构"
+      },
+      {
+        "field": "firmware.json",
+        "reason": "缺少 firmware.json",
+        "impact": "无法确认当前控制结构和固件实现版本",
+        "workaround": "补齐文件后重新生成报告，不使用当前报告启动优化",
+        "blocking_decision": "禁止接受候选或修改控制结构"
+      },
+      {
+        "field": "imu",
+        "reason": "未提供 imu 数据流",
+        "impact": "无法确认本轮数据是否足以支持因果判断",
+        "workaround": "保留原始记录，补齐对应文件或字段后重算指标",
+        "blocking_decision": "禁止直接接受参数候选或修改控制结构"
+      }
+    ],
+    "recommended_action": {
+      "type": "blocked_pending_data",
+      "priority": "high",
+      "objective": "补齐或确认缺失数据对当前判断的影响",
+      "scope": "offline_only",
+      "variables": [],
+      "keep_fixed": [],
+      "reason": "数据质量门控未通过"
+    },
+    "optimizer_request": null,
+    "candidate_parameters": [],
+    "expected_change": [],
+    "stop_conditions": [
+      "数据完整率低于阈值时停止并标记 blocked",
+      "视觉或轨迹置信度过低时停止并保留原始数据",
+      "输出持续饱和时停止候选",
+      "候选违反参数边界时拒绝候选",
+      "结果不可重复时回滚到基线"
+    ],
+    "rollback_config": {
+      "baseline_parameter_version": "synthetic-baseline",
+      "baseline_vehicle_profile_version": "uncalibrated",
+      "restore_files": [],
+      "reason": "候选仅限离线分析，未经过人工审核不得写入车辆",
+      "human_review_required": true
+    },
+    "confidence_basis": {
+      "observed": [
+        "俯拍横向误差 RMS=0.011832159566199233"
+      ],
+      "inferred": [
+        "数据不完整，当前不具备安全数值优化条件"
+      ],
+      "proposed": [
+        "补齐或确认缺失数据对当前判断的影响"
+      ],
+      "uncertainty": [
+        "该记录由离线规则生成，不是统计置信区间",
+        "没有实车验证，不得把仿真或经验当作因果证明"
+      ]
+    },
+    "references": [
+      {
+        "id": "THEORY-DISCRETE",
+        "role": "theory_guidance",
+        "topic": "discrete-control",
+        "path": "knowledge/theory/discrete-control.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 2,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "不能用低频遥测替代控制周期，也不能把接收间隔当作物理采样周期。"
+      },
+      {
+        "id": "THEORY-IDENTIFICATION",
+        "role": "theory_guidance",
+        "topic": "system-identification",
+        "path": "knowledge/theory/system-identification.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 2,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "一次拟合不能证明唯一真实物理参数，必须用留出数据检查预测。"
+      },
+      {
+        "id": "THEORY-PID",
+        "role": "theory_guidance",
+        "topic": "pid",
+        "path": "knowledge/theory/pid.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 2,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "必须同时核对公式、采样周期、误差单位、输出单位和下游限幅。"
+      },
+      {
+        "id": "EXPERIENCE-COMPETITION",
+        "role": "experience_guidance",
+        "topic": "competition-practice",
+        "path": "knowledge/experience/competition-practice.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 1,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "比赛经验主要用于排查顺序和实验设计，不是当前车规律。"
+      },
+      {
+        "id": "EXPERIENCE-SLIP",
+        "role": "experience_guidance",
+        "topic": "wheel-slip",
+        "path": "knowledge/experience/wheel-slip.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 1,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "没有独立位移/速度参考时只能报告不一致，不能确认打滑。"
+      },
+      {
+        "id": "EXPERIENCE-STRAIGHT",
+        "role": "experience_guidance",
+        "topic": "straight-line",
+        "path": "knowledge/experience/straight-line.md",
+        "selection_reason": "与 data_quality / blocked_pending_data 相关",
+        "match_score": 1,
+        "applicability": "指导假设和实验设计，不是当前车辆实测证据",
+        "limitation": "直道现象具有多原因，不能看到蛇形就直接降低 P。"
+      }
+    ],
+    "knowledge_layers": {
+      "theory": [],
+      "experience": [],
+      "vehicle_fact": [
+        {
+          "field": "run_id",
+          "value": "run-0001",
+          "source": "manifest",
+          "authority": "offline_observed"
+        },
+        {
+          "field": "track_id",
+          "value": "s-bend",
+          "source": "manifest",
+          "authority": "offline_observed"
+        },
+        {
+          "field": "scenario_id",
+          "value": "synthetic-baseline",
+          "source": "manifest",
+          "authority": "offline_observed"
+        },
+        {
+          "field": "parameter_version",
+          "value": "synthetic-baseline",
+          "source": "manifest",
+          "authority": "offline_observed"
+        },
+        {
+          "field": "vehicle_profile_version",
+          "value": "uncalibrated",
+          "source": "manifest",
+          "authority": "offline_observed"
+        },
+        {
+          "field": "firmware_version",
+          "value": "synthetic",
+          "source": "manifest",
+          "authority": "offline_observed"
+        }
+      ],
+      "hypothesis": [
+        {
+          "id": "H0",
+          "statement": "数据不完整，当前不具备安全数值优化条件",
+          "category": "data",
+          "status": "blocking",
+          "confidence": 0.95
+        },
+        {
+          "id": "H2",
+          "statement": "记录或时间对齐问题造成当前现象，而非控制参数本身",
+          "category": "data",
+          "status": "to_be_tested",
+          "confidence": 0.25
+        }
+      ],
+      "simulation_result": []
+    },
+    "authority": {
+      "real_vehicle_action_allowed": false,
+      "requires_human_review": true,
+      "offline_only": true
+    },
+    "optimizer_review": {
+      "status": "not_requested",
+      "accepted_candidates": [],
+      "rejected_candidates": [],
+      "reason": "当前诊断未通过优化器调用门"
+    },
+    "sandbox_review": {
+      "status": "unavailable",
+      "basis": "none",
+      "decision_weight": "none",
+      "supports": [],
+      "contradicts": [],
+      "missing": [
+        "sandbox_result"
+      ],
+      "reason": "当前没有提供沙盒候选或对照结果",
+      "real_vehicle_validation": false
+    },
+    "next_experiment": {
+      "experiment_id": "offline-next-run-0001",
+      "stage": "data_repair",
+      "purpose": "补齐当前动作所依赖的数据、版本、单位或时间信息",
+      "fixed_variables": [],
+      "changed_variables": [],
+      "candidate_parameters": [],
+      "required_channels": [
+        "manifest",
+        "parameter_snapshot",
+        "metrics",
+        "data_quality"
+      ],
+      "metrics": [
+        "completion_status",
+        "lateral_error_rms",
+        "speed_error_rms",
+        "saturation_ratio",
+        "data_quality"
+      ],
+      "expected_observation": "缺失字段补齐后，报告状态能够从 BLOCKED/NEED_DATA 重新评估",
+      "sandbox_status": "unavailable",
+      "stop_conditions": [
+        "数据完整率低于阈值时停止并标记 blocked",
+        "视觉或轨迹置信度过低时停止并保留原始数据",
+        "输出持续饱和时停止候选",
+        "候选违反参数边界时拒绝候选",
+        "结果不可重复时回滚到基线"
+      ],
+      "rollback_config": {
+        "baseline_parameter_version": "synthetic-baseline",
+        "baseline_vehicle_profile_version": "uncalibrated",
+        "restore_files": [],
+        "reason": "候选仅限离线分析，未经过人工审核不得写入车辆",
+        "human_review_required": true
+      },
+      "basis": {
+        "theory_and_experience_are_guidance": true,
+        "optimizer_review": "not_requested",
+        "sandbox_review": "unavailable"
+      },
+      "status": "offline_plan_only",
+      "human_review_required": true
+    },
+    "pipeline": [
+      "DATA_CHECK",
+      "TRAJECTORY",
+      "SENSOR_CONTROL",
+      "EXPERIMENT",
+      "OPTIMIZER_OPTIONAL",
+      "CANDIDATE_REVIEW",
+      "SANDBOX_REVIEW",
+      "ARCHIVE"
+    ]
+  },
+  "authority": {
+    "offline_only": true,
+    "real_vehicle_action_allowed": false,
+    "network_access": "disabled",
+    "human_review_required": true,
+    "stage": "session",
+    "scope": "offline_analysis_only"
+  },
+  "ground_truth_access": false
+}

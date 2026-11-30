@@ -1,0 +1,20 @@
+{
+  "run_id": "run-0001",
+  "timestamp": "2026-10-14T00:00:00+08:00",
+  "firmware_version": "synthetic",
+  "parameter_version": "synthetic-baseline",
+  "vehicle_profile_version": "uncalibrated",
+  "track_id": "s-bend",
+  "scenario_id": "synthetic-baseline",
+  "status": "completed",
+  "stop_reason": "completed",
+  "data_quality": {
+    "synthetic": true,
+    "time_sync": "known",
+    "overhead": "synthetic"
+  },
+  "parameter_snapshot": {
+    "steering.kp": 1.2,
+    "steering.kd": 0.1
+  }
+}

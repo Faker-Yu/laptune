@@ -1,0 +1,31 @@
+name: Verify
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the offline workbench
+        run: PYTHONPATH=experiment-studio python3 -m unittest discover -s experiment-studio/tests
+      - name: Reproduce the public case
+        run: |
+          PYTHONPATH=experiment-studio python3 demo/reproduce.py artifacts/demo
+          python3 -c "import json; r=json.load(open('artifacts/demo/report.json')); assert (r['comparable_pairs'], r['speed_improved_pairs'], r['jointly_improved_pairs']) == (15, 15, 0); assert r['quality_gate_example']['optimizer_blocked']"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the browser build
+        working-directory: camera-car-sandbox
+        run: |
+          npm install -g pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm build

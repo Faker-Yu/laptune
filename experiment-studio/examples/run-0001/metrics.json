@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "run_id": "run-0001",
+  "elapsed_s": 0.4,
+  "speed_error_rms": 0.4318564576337837,
+  "speed_error_mean": -0.31,
+  "speed_error_samples": 5,
+  "speed_target_match_ratio": 1.0,
+  "lateral_error_rms": 0.011832159566199233,
+  "visual_error_rms": 0.019493588689617928,
+  "lateral_error_samples": 5,
+  "visual_error_samples": 5,
+  "visual_valid_ratio": 1.0,
+  "saturation_ratio": 0.0,
+  "overhead_samples": 5,
+  "telemetry_samples": 5,
+  "vision_samples": 5,
+  "stop_reason": "completed",
+  "status": "completed"
+}

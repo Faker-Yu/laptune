@@ -1,0 +1,6 @@
+time,visual_error,line_valid
+0.0,0.02,true
+0.1,0.03,true
+0.2,0.01,true
+0.3,-0.02,true
+0.4,-0.01,true

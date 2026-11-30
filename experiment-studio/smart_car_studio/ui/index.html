@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能车离线实验工作台</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      --bg: #101417;
+      --panel: #171e22;
+      --panel-2: #1d272c;
+      --line: #334149;
+      --text: #e8eef1;
+      --muted: #9baab2;
+      --accent: #44c3a4;
+      --warn: #efbb6d;
+      --bad: #ef7c78;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    button, input, select { font: inherit; }
+    button {
+      border: 1px solid #3e8f7d; border-radius: 4px; padding: 8px 12px;
+      color: #071411; background: var(--accent); cursor: pointer;
+    }
+    button.secondary { color: var(--text); background: var(--panel-2); border-color: var(--line); }
+    button:disabled { cursor: wait; opacity: .55; }
+    input {
+      width: 100%; border: 1px solid var(--line); border-radius: 4px;
+      padding: 9px 10px; color: var(--text); background: #0e1316;
+    }
+    main { max-width: 1440px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 20px; }
+    h1, h2, h3 { margin: 0; letter-spacing: 0; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 17px; }
+    h3 { font-size: 14px; }
+    p { color: var(--muted); margin: 7px 0 0; line-height: 1.5; }
+    .toolbar { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; width: min(760px, 100%); min-width: 0; }
+    .workflow-actions { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; }
+    .panel { min-width: 0; border: 1px solid var(--line); background: var(--panel); padding: 16px; overflow: hidden; }
+    .panel + .panel { margin-top: 16px; }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .status { min-height: 20px; color: var(--accent); font-size: 13px; }
+    .status.error { color: var(--bad); }
+    .run-list { display: grid; gap: 8px; }
+    .run-item {
+      width: 100%; text-align: left; padding: 11px; border: 1px solid var(--line);
+      border-radius: 3px; color: var(--text); background: #12191c; cursor: pointer;
+    }
+    .run-item.active { border-color: var(--accent); background: #172c29; }
+    .run-item strong { display: block; margin-bottom: 5px; }
+    .run-item small { display: block; color: var(--muted); line-height: 1.45; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 8px; }
+    .metric { border-left: 3px solid var(--accent); padding: 9px 10px; background: var(--panel-2); min-height: 68px; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; }
+    .metric b { display: block; margin-top: 6px; font-size: 18px; font-weight: 600; }
+    .diagnosis { margin-top: 12px; padding: 11px 12px; border-left: 3px solid var(--warn); background: var(--panel-2); line-height: 1.5; }
+    .diagnosis strong { color: var(--warn); font-weight: 600; }
+    .diagnosis span { color: var(--muted); }
+    .split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 16px; }
+    canvas { display: block; width: 100%; height: 300px; background: #0d1214; border: 1px solid var(--line); }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tabs button { color: var(--muted); background: transparent; border-color: var(--line); }
+    .tabs button.active { color: #071411; background: var(--accent); border-color: var(--accent); }
+    pre { margin: 0; max-height: 430px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; color: #cfe1e0; background: #0d1214; border: 1px solid var(--line); padding: 12px; font-size: 12px; line-height: 1.45; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .panel table { display: block; overflow-x: auto; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; }
+    .empty { color: var(--muted); padding: 12px 0; line-height: 1.5; }
+    .tag { display: inline-block; padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); }
+    .status-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .status-item { padding: 10px; border: 1px solid var(--line); background: #12191c; }
+    .status-item b { display: block; margin-top: 5px; font-size: 13px; }
+    .status-item span { color: var(--muted); font-size: 11px; }
+    .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .timeline-item { border-top: 3px solid var(--accent); padding: 10px; background: var(--panel-2); min-height: 92px; }
+    .timeline-item.pending { border-color: var(--warn); }
+    .timeline-item small { display: block; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .workflow-grid .panel { margin-top: 0; }
+    .pending { color: var(--warn); }
+    .danger { color: var(--bad); }
+    .codex-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .codex-layer { min-width: 0; border-top: 2px solid var(--line); padding-top: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+    .codex-layer h3 { margin-bottom: 8px; }
+    .codex-layer p { margin: 5px 0; font-size: 13px; color: var(--text); }
+    .codex-layer ul { padding-left: 20px; margin: 5px 0; color: var(--muted); font-size: 12px; }
+    .codex-layer li { margin: 4px 0; }
+    @media (max-width: 700px) {
+      .status-grid, .timeline, .workflow-grid, .workflow-actions, .codex-layers { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      main { padding: 16px; }
+      header { display: block; }
+      .toolbar { margin-top: 16px; grid-template-columns: 1fr auto; }
+      .toolbar button:last-child { grid-column: 2; }
+      .layout, .split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr; }
+      .toolbar button:last-child { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>智能车离线实验工作台</h1>
+      <p>读取实验目录、回放轨迹和查看离线报告。不连接车辆、不烧录；独立 Codex 会话调用模型时仍需网络。</p>
+    </div>
+    <div class="toolbar">
+      <input id="root" aria-label="experiments 根目录" placeholder="本地实验根目录">
+      <button id="scan">扫描实验</button>
+      <button class="secondary" id="health">检查服务</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside>
+      <section class="panel">
+        <div class="panel-title"><h2>历史实验</h2><span id="runCount" class="tag">0</span></div>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div id="runList" class="run-list"><div class="empty">输入 experiments 根目录后扫描。</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>历史对比</h2></div>
+        <div id="comparison" class="empty">扫描后显示各 run 的关键指标。</div>
+      </section>
+    </aside>
+    <section>
+      <section class="panel">
+        <div class="panel-title">
+          <div>
+            <h2 id="selectedTitle">尚未选择实验</h2>
+            <p id="selectedMeta">选择左侧 run 查看报告、轨迹和离线回放。</p>
+          </div>
+          <div>
+            <button class="secondary" id="export" disabled>导出报告</button>
+          </div>
+        </div>
+        <div id="metrics" class="metric-grid"></div>
+        <div id="diagnosis" class="diagnosis">尚未加载 DiagnosisReport。</div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>离线工作流</h2><span class="tag">禁止实车动作</span></div>
+        <div class="toolbar workflow-actions">
+          <button class="secondary" id="validateRun">校验</button>
+          <button class="secondary" id="analyzeRun">分析</button>
+          <button class="secondary" id="orchestrateRun">编排</button>
+          <button class="secondary" id="optimizerRun">优化审查</button>
+          <button class="secondary" id="sandboxRun">沙盒回放</button>
+          <button class="secondary" id="sessionRun">Agent 会话</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>离线权限与质量</h2><span id="authorityStatus" class="tag">等待结果</span></div>
+        <div id="authorityGrid" class="status-grid">
+          <div class="status-item"><span>offline_only</span><b>等待</b></div>
+          <div class="status-item"><span>real_vehicle_action_allowed</span><b>等待</b></div>
+          <div class="status-item"><span>network_access</span><b>等待</b></div>
+          <div class="status-item"><span>human_review_required</span><b>等待</b></div>
+        </div>
+        <div id="qualityPanel" class="diagnosis">质量、证据边界和审计状态将在加载 Agent 会话或分析结果后显示。</div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>程序规则分层</h2><span class="tag">确定性分析</span></div>
+        <div id="agentTimeline" class="timeline">
+          <div class="timeline-item pending"><b>trajectory</b><small>pending：尚未加载 Agent 会话</small></div>
+          <div class="timeline-item pending"><b>sensor_control</b><small>pending：尚未加载 Agent 会话</small></div>
+          <div class="timeline-item pending"><b>decision</b><small>pending：尚未加载 Agent 会话</small></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><h2>Codex 分层审查</h2><span id="codexStatus" class="tag">未运行</span></div>
+        <div id="codexNotice" class="empty">当前实验没有独立 Codex 角色报告。</div>
+        <div id="codexLayers" class="codex-layers"></div>
+      </section>
+      <section class="workflow-grid">
+        <section class="panel">
+          <div class="panel-title"><h2>候选与回滚</h2><span class="tag">人工复核</span></div>
+          <div id="candidatePanel" class="empty">pending：尚未取得 optimizer_review。</div>
+          <div id="rollbackPanel" class="diagnosis">pending：尚未取得 rollback_config；当前界面不执行参数写入或恢复动作。</div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><h2>引用与沙盒</h2><span class="tag">证据边界</span></div>
+          <div id="referencePanel" class="empty">pending：尚未取得本地知识引用。</div>
+          <div id="sandboxPanel" class="diagnosis">pending：尚未取得 sandbox_review；回放不等于沙盒验证。</div>
+        </section>
+      </section>
+      <section class="split">
+        <section class="panel">
+          <div class="panel-title"><h2>俯拍轨迹</h2><span id="trajectoryMeta" class="tag">无数据</span></div>
+          <canvas id="trajectoryCanvas" width="760" height="300"></canvas>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><h2>数据回放</h2><span id="replayMeta" class="tag">无数据</span></div>
+          <canvas id="replayCanvas" width="520" height="300"></canvas>
+        </section>
+      </section>
+      <section class="panel">
+        <div class="tabs">
+          <button class="active" data-tab="report">结构化报告</button>
+          <button data-tab="trajectory">轨迹 JSON</button>
+          <button data-tab="replay">回放 JSON</button>
+        </div>
+        <pre id="detail">等待选择实验。</pre>
+      </section>
+    </section>
+  </div>
+</main>
+<script>
+  const state = { root: '', runs: [], selected: null, report: null, trajectory: [], replay: null, agent: null, codex: null, tab: 'report', requestId: 0 };
+  const $ = (id) => document.getElementById(id);
+  const rootInput = $('root');
+
+  function setStatus(message, error = false) {
+    $('status').textContent = message;
+    $('status').classList.toggle('error', error);
+  }
+  function apiUrl(path, params = {}) {
+    const query = new URLSearchParams(params);
+    return `${path}?${query.toString()}`;
+  }
+  async function request(path, options = {}) {
+    const response = await fetch(path, options);
+    let value;
+    try {
+      value = await response.json();
+    } catch (error) {
+      throw new Error(`服务返回了无法解析的响应（HTTP ${response.status}）`);
+    }
+    if (!response.ok || value.ok === false) throw new Error(value.error || `HTTP ${response.status}`);
+    return value;
+  }
+  function fmt(value, digits = 3) {
+    if (value === null || value === undefined || value === '') return '--';
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(digits) : '--';
+  }
+  function finiteNumber(value) {
+    if (value === null || value === undefined || value === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+  function fmtPercent(value, digits = 1) {
+    const number = finiteNumber(value);
+    return number === null ? '--' : `${(number * 100).toFixed(digits)}%`;
+  }
+  function diagnosisFor(report) {
+    if (!report || typeof report !== 'object') return {};
+    if (report.record_type === 'DiagnosisReport') return report;
+    if (report.diagnosis && typeof report.diagnosis === 'object') return report.diagnosis;
+    if (report.decision && typeof report.decision === 'object') return report.decision;
+    return {};
+  }
+  function objectText(value, fields = []) {
+    if (value === null || value === undefined || value === '') return '--';
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return String(value);
+    if (Array.isArray(value)) return value.length ? value.map((item) => objectText(item, fields)).join('；') : '--';
+    if (typeof value === 'object') {
+      for (const field of fields) {
+        if (value[field] !== null && value[field] !== undefined && value[field] !== '') return objectText(value[field], fields);
+      }
+      return JSON.stringify(value);
+    }
+    return String(value);
+  }
+  function renderDiagnosis(report) {
+    const diagnosis = diagnosisFor(report);
+    if (!Object.keys(diagnosis).length) {
+      $('diagnosis').textContent = '当前报告没有 DiagnosisReport 或 decision 诊断对象。';
+      return;
+    }
+    const hypothesis = objectText(diagnosis.primary_hypothesis, ['statement', 'id']);
+    const action = objectText(diagnosis.recommended_action, ['objective', 'type', 'reason']);
+    const level = objectText(diagnosis.diagnosis_level);
+    $('diagnosis').innerHTML = `<strong>诊断层级：${escapeHtml(level)}</strong><br>
+      <span>主假设：${escapeHtml(hypothesis)}<br>建议动作：${escapeHtml(action)}</span>`;
+  }
+  function renderRuns() {
+    $('runCount').textContent = String(state.runs.length);
+    const list = $('runList');
+    if (!state.runs.length) {
+      list.innerHTML = '<div class="empty">没有找到包含 manifest.json 的 run 目录。</div>';
+    } else {
+      list.innerHTML = state.runs.map((run, index) => `
+        <button class="run-item ${state.selected && state.selected.run_id === run.run_id ? 'active' : ''}" data-index="${index}">
+          <strong>${escapeHtml(run.run_id)}</strong>
+          <small>${escapeHtml(run.track_id || '未标注赛道')} · ${escapeHtml(run.status || 'unknown')} · ${escapeHtml(run.diagnosis?.diagnosis_level || '未生成诊断')}</small>
+          <small>横向 RMS ${escapeHtml(fmt(run.metrics?.lateral_error_rms))} · 视觉有效 ${escapeHtml(fmtPercent(run.metrics?.visual_valid_ratio))}</small>
+        </button>`).join('');
+      list.querySelectorAll('.run-item').forEach((item) => item.addEventListener('click', () => selectRun(state.runs[Number(item.dataset.index)])));
+    }
+    $('comparison').innerHTML = state.runs.length ? `
+      <table><thead><tr><th>Run</th><th>状态</th><th>横向 RMS</th><th>饱和率</th><th>轨迹点</th></tr></thead>
+      <tbody>${state.runs.map((run) => `<tr>
+        <td>${escapeHtml(run.run_id)}</td><td>${escapeHtml(run.status || '--')}</td>
+        <td>${escapeHtml(fmt(run.metrics?.lateral_error_rms))}</td><td>${escapeHtml(fmtPercent(run.metrics?.saturation_ratio))}</td>
+        <td>${escapeHtml(fmt(run.trajectory?.samples ?? 0, 0))}</td>
+      </tr>`).join('')}</tbody></table>` : '<div class="empty">暂无历史实验。</div>';
+  }
+  function renderMetrics(summary) {
+    const metrics = summary.metrics || {};
+    const values = [
+      ['横向误差 RMS', fmt(metrics.lateral_error_rms)],
+      ['视觉误差 RMS', fmt(metrics.visual_error_rms)],
+      ['速度误差 RMS', fmt(metrics.speed_error_rms)],
+      ['输出饱和率', fmtPercent(metrics.saturation_ratio)],
+      ['视觉有效率', fmtPercent(metrics.visual_valid_ratio)],
+      ['运行时长', `${fmt(metrics.elapsed_s, 2)} s`],
+      ['轨迹点', fmt(summary.trajectory?.samples ?? 0, 0)],
+      ['数据来源', summary.report_source === 'saved' ? '已保存报告' : '现场计算']
+    ];
+    $('metrics').innerHTML = values.map(([label, value]) => `<div class="metric"><span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></div>`).join('');
+    renderDiagnosis(state.report);
+  }
+  function renderDetail() {
+    if (!state.selected) {
+      $('detail').textContent = '等待选择实验。';
+      return;
+    }
+    const value = state.tab === 'report' ? state.report : state.tab === 'trajectory'
+      ? { samples: state.trajectory.length, trajectory: state.trajectory }
+      : state.replay;
+    $('detail').textContent = JSON.stringify(value, null, 2);
+  }
+  function renderAgent(value) {
+    state.agent = value;
+    const authority = value?.authority || value?.agent_session?.authority || value;
+    const labels = [
+      ['offline_only', authority?.offline_only === true ? 'true' : 'false'],
+      ['real_vehicle_action_allowed', authority?.real_vehicle_action_allowed === false ? 'false' : 'true'],
+      ['network_access', authority?.network_access || 'unknown'],
+      ['human_review_required', authority?.human_review_required === true ? 'true' : 'false']
+    ];
+    $('authorityGrid').innerHTML = labels.map(([key, val]) =>
+      `<div class="status-item"><span>${escapeHtml(key)}</span><b class="${val === 'false' || val === 'disabled' ? '' : 'pending'}">${escapeHtml(val)}</b></div>`).join('');
+    const safe = labels[0][1] === 'true' && labels[1][1] === 'false' && labels[2][1] === 'disabled' && labels[3][1] === 'true';
+    $('authorityStatus').textContent = safe ? '权限通过' : '权限异常';
+    $('authorityStatus').className = `tag ${safe ? '' : 'danger'}`;
+    const session = value?.agent_session || value;
+    const stages = Array.isArray(session?.stages) ? session.stages : [];
+    $('agentTimeline').innerHTML = ['trajectory', 'sensor_control', 'decision'].map((name, index) => {
+      const stage = stages.find((item) => item?.stage === name);
+      const text = stage ? `已生成 · 输入 ${stage.allowed_inputs?.length || 0} 项 · 真值禁止` : 'pending：该层尚未返回';
+      return `<div class="timeline-item ${stage ? '' : 'pending'}"><b>${escapeHtml(name)}</b><small>${escapeHtml(text)}</small></div>`;
+    }).join('');
+    const decision = session?.decision || value?.decision || {};
+    const quality = stages[1]?.data_quality || value?.report?.data_quality || value?.metrics || {};
+    $('qualityPanel').innerHTML = `<strong>质量与审计</strong><br><span>质量摘要：${escapeHtml(objectText(quality))}<br>ground_truth_access：${escapeHtml(String(session?.ground_truth_access ?? 'pending'))}<br>结果状态：${escapeHtml(value?.result_status || '仅会话结果')}</span>`;
+    const review = decision.optimizer_review || {};
+    const accepted = review.accepted_candidates || [];
+    const rejected = review.rejected_candidates || [];
+    $('candidatePanel').innerHTML = review.status
+      ? `<strong>优化器状态：${escapeHtml(review.status)}</strong><br>通过候选 ${accepted.length} 个，拒绝候选 ${rejected.length} 个。<pre>${escapeHtml(JSON.stringify({accepted_candidates: accepted, rejected_candidates: rejected}, null, 2))}</pre>`
+      : 'pending：尚未取得 optimizer_review。';
+    const rollback = decision.rollback_config;
+    $('rollbackPanel').innerHTML = rollback
+      ? `<strong>回滚配置已记录</strong><br><span>${escapeHtml(JSON.stringify(rollback))}<br>入口状态：pending，需人工确认后执行。</span>`
+      : 'pending：尚未取得 rollback_config；当前界面不执行参数写入或恢复动作。';
+    const references = decision.references || [];
+    $('referencePanel').innerHTML = references.length
+      ? references.map((item) => `<div><b>${escapeHtml(item.title || item.id || '本地引用')}</b><br><small>${escapeHtml(item.reason || item.source || '')}</small></div>`).join('<hr>')
+      : 'pending：尚未取得本地知识引用。';
+    const sandbox = decision.sandbox_review;
+    $('sandboxPanel').innerHTML = sandbox
+      ? `<strong>沙盒：${escapeHtml(sandbox.status)}</strong><br><span>${escapeHtml(sandbox.reason || '')}<br>real_vehicle_validation：false</span>`
+      : 'pending：尚未取得 sandbox_review；回放不等于沙盒验证。';
+  }
+  function renderCodex(summary) {
+    state.codex = summary;
+    const status = summary?.status || 'not_started';
+    const labels = {
+      completed: '合同已完成（非故障确证）',
+      data_blocked: '数据阻断',
+      '模型分析未完成': '模型分析未完成',
+      not_started: '未运行'
+    };
+    $('codexStatus').textContent = labels[status] || status;
+    const blockers = summary?.quality_blockers || [];
+    $('codexNotice').textContent = status === 'completed'
+      ? '以下是独立角色的分析记录；理论、经验和沙盒均不能替代实车验证。'
+      : blockers.length ? `质量门阻断：${blockers.join('；')}。仅保留局部观察和补数据方案。`
+      : status === 'not_started' ? '当前实验没有独立 Codex 角色报告。'
+      : `角色缺失或输入已变化，报告未完成。${Object.keys(summary?.stale_stages || {}).length ? `过期层：${Object.keys(summary.stale_stages).join('、')}。` : ''}`;
+    const sections = [
+      ['第一层 · 俯拍观察', 'observation', 'trajectory'],
+      ['第二层 · 车载诊断', 'diagnosis', 'control'],
+      ['第三层 · 解决与复核', 'solution', 'safety']
+    ];
+    const evidence = (items) => (Array.isArray(items) ? items : []).map((item) =>
+      `<li>${escapeHtml(item.source || '--')}${Number.isInteger(item.row) ? ` 第 ${item.row} 行` : ''} · ${escapeHtml(item.field || '--')}：${escapeHtml(item.interpretation || '--')}</li>`).join('');
+    $('codexLayers').innerHTML = sections.map(([title, key, role]) => {
+      const value = summary?.layers?.[key];
+      const review = summary?.reviews?.[role];
+      if (!value || review?.status !== 'completed')
+        return `<section class="codex-layer"><h3>${title}</h3><p class="pending">未完成；不能据此调参。</p></section>`;
+      const hypothesis = value.primary_hypothesis || {};
+      const experiment = value.distinguishing_experiment || {};
+      const alternatives = Array.isArray(value.alternative_hypotheses) ? value.alternative_hypotheses : [];
+      const references = Array.isArray(value.references) ? value.references : [];
+      return `<section class="codex-layer">
+        <h3>${title}</h3>
+        <p><b>判断：</b>${escapeHtml(value.judgment || '--')}</p>
+        ${value.category ? `<p><b>类别：</b>${escapeHtml(value.category)}</p>` : ''}
+        ${value.recommended_action ? `<p><b>动作：</b>${escapeHtml(value.recommended_action)}</p>` : ''}
+        <p><b>主假设：</b>${escapeHtml(hypothesis.statement || '--')}</p>
+        <p><b>证据位置：</b></p><ul>${evidence(hypothesis.supporting_evidence) || '<li>未记录</li>'}</ul>
+        <p><b>反证或不足：</b>${escapeHtml(hypothesis.no_counterevidence_reason || '--')}</p>
+        <ul>${evidence(hypothesis.contradicting_evidence)}</ul>
+        <p><b>替代解释：</b></p><ul>${alternatives.map((item) =>
+          `<li>${escapeHtml(item.statement)}；区分预测：${escapeHtml(item.distinguishing_prediction)}</li>`).join('') || '<li>未记录</li>'}</ul>
+        <p><b>理论与经验：</b></p><ul>${references.map((item) =>
+          `<li>${escapeHtml(item.id)} 第 ${escapeHtml(item.line)} 行：${escapeHtml(item.application)}；适用 ${escapeHtml(item.applicability)}；限制 ${escapeHtml(item.limitation)}</li>`).join('') || '<li>未记录</li>'}</ul>
+        <p><b>区分实验：</b>改变 ${escapeHtml(experiment.change || '--')}；固定 ${escapeHtml(experiment.fixed || '--')}；预期 ${escapeHtml(experiment.expected || '--')}；停止 ${escapeHtml(experiment.stop || '--')}</p>
+        <p><b>缺失数据：</b>${escapeHtml(objectText(value.missing_data))}</p>
+        ${key === 'solution' ? `<p><b>下一轮：</b>${escapeHtml(objectText(value.next_experiment))}</p>
+          <p><b>停止条件：</b>${escapeHtml(objectText(value.stop_conditions))}</p>
+          <p><b>回滚：</b>${escapeHtml(objectText(value.rollback_config))}</p>` : ''}
+      </section>`;
+    }).join('');
+  }
+  function drawTrajectory(rows) {
+    const canvas = $('trajectoryCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0d1214'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const points = rows.map((row) => [finiteNumber(row.world_x ?? row.image_x), finiteNumber(row.world_y ?? row.image_y)])
+      .filter((point) => point.every(Number.isFinite));
+    if (points.length < 2) {
+      ctx.fillStyle = '#9baab2'; ctx.font = '14px sans-serif'; ctx.fillText('没有足够的俯拍轨迹点', 18, 30);
+      $('trajectoryMeta').textContent = '无数据'; return;
+    }
+    const xs = points.map((point) => point[0]); const ys = points.map((point) => point[1]);
+    const pad = 24; const minX = Math.min(...xs); const maxX = Math.max(...xs);
+    const minY = Math.min(...ys); const maxY = Math.max(...ys);
+    const sx = (canvas.width - pad * 2) / (maxX - minX || 1);
+    const sy = (canvas.height - pad * 2) / (maxY - minY || 1);
+    const scale = Math.min(sx, sy);
+    const px = (x) => pad + (x - minX) * scale + (canvas.width - pad * 2 - (maxX - minX) * scale) / 2;
+    const py = (y) => canvas.height - pad - (y - minY) * scale - (canvas.height - pad * 2 - (maxY - minY) * scale) / 2;
+    ctx.strokeStyle = '#44c3a4'; ctx.lineWidth = 2; ctx.beginPath();
+    points.forEach((point, index) => index ? ctx.lineTo(px(point[0]), py(point[1])) : ctx.moveTo(px(point[0]), py(point[1])));
+    ctx.stroke();
+    ctx.fillStyle = '#efbb6d'; ctx.beginPath(); ctx.arc(px(points[0][0]), py(points[0][1]), 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ef7c78'; ctx.beginPath(); const last = points[points.length - 1]; ctx.arc(px(last[0]), py(last[1]), 4, 0, Math.PI * 2); ctx.fill();
+    $('trajectoryMeta').textContent = `${points.length} 点 · ${fmt(maxX - minX, 2)} × ${fmt(maxY - minY, 2)}`;
+  }
+  function drawReplay(replay) {
+    const canvas = $('replayCanvas'); const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#0d1214'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const rows = replay?.series?.telemetry || [];
+    const points = rows.map((row) => [finiteNumber(row.time), finiteNumber(row.speed)]).filter((point) => point.every(Number.isFinite));
+    if (points.length < 2) {
+      ctx.fillStyle = '#9baab2'; ctx.font = '14px sans-serif'; ctx.fillText('没有足够的 telemetry.speed 回放数据', 18, 30);
+      $('replayMeta').textContent = '无数据'; return;
+    }
+    const maxT = Math.max(...points.map((point) => point[0])); const maxV = Math.max(1, ...points.map((point) => point[1]));
+    const pad = 28; const x = (time) => pad + time / (maxT || 1) * (canvas.width - pad * 2);
+    const y = (value) => canvas.height - pad - value / maxV * (canvas.height - pad * 2);
+    ctx.strokeStyle = '#efbb6d'; ctx.lineWidth = 2; ctx.beginPath();
+    points.forEach((point, index) => index ? ctx.lineTo(x(point[0]), y(point[1])) : ctx.moveTo(x(point[0]), y(point[1]))); ctx.stroke();
+    ctx.fillStyle = '#9baab2'; ctx.font = '12px sans-serif'; ctx.fillText('speed', pad, 16); ctx.fillText(`${fmt(maxT, 2)} s`, canvas.width - 60, canvas.height - 8);
+    $('replayMeta').textContent = `${Object.keys(replay.series || {}).length} 条序列 · ${points.length} 点`;
+  }
+  async function scan() {
+    state.root = rootInput.value.trim(); if (!state.root) return setStatus('请输入 experiments 根目录。', true);
+    const requestId = ++state.requestId;
+    setStatus('正在扫描实验目录...');
+    try {
+      const value = await request(apiUrl('/api/runs', { root: state.root }));
+      if (requestId !== state.requestId) return;
+      state.runs = value.runs || []; state.selected = null; state.report = null; state.trajectory = []; state.replay = null; renderCodex(null);
+      renderRuns(); drawTrajectory([]); drawReplay(null); renderDiagnosis(null); $('selectedTitle').textContent = '尚未选择实验'; $('selectedMeta').textContent = value.empty ? `${value.root} · 空目录` : `${value.root} · 找到 ${value.run_count} 个 run`;
+      $('export').disabled = true; renderDetail();
+      if (state.runs.length) {
+        await selectRun(state.runs[0]);
+        if (requestId !== state.requestId) return;
+      }
+      setStatus(value.empty ? '扫描完成：实验根目录为空。' : (value.errors?.length ? `扫描完成，但有 ${value.errors.length} 个目录读取失败。` : `扫描完成，共 ${value.run_count} 个 run。`), Boolean(value.errors?.length));
+    } catch (error) {
+      if (requestId !== state.requestId) return;
+      state.runs = []; state.selected = null; state.report = null; state.trajectory = []; state.replay = null; renderCodex(null);
+      renderRuns(); drawTrajectory([]); drawReplay(null); renderDiagnosis(null); renderDetail();
+      $('metrics').innerHTML = ''; $('selectedTitle').textContent = '尚未选择实验'; $('selectedMeta').textContent = '扫描失败，请检查目录和服务状态。'; $('export').disabled = true;
+      setStatus(error.message, true);
+    }
+  }
+  async function selectRun(summary) {
+    const requestId = ++state.requestId;
+    state.selected = summary; renderRuns(); $('export').disabled = true; setStatus(`正在读取 ${summary.run_id}...`);
+    try {
+      const params = { root: state.root, run_id: summary.run_id };
+      renderCodex(null);
+      const [detail, replay, codex] = await Promise.all([
+        request(apiUrl('/api/run', { ...params, include: 'trajectory' })),
+        request(apiUrl('/api/replay', params)),
+        request(apiUrl('/api/codex-summary', params))
+      ]);
+      if (requestId !== state.requestId) return;
+      state.report = detail.report; state.trajectory = detail.trajectory || []; state.replay = replay; renderCodex(codex);
+      $('selectedTitle').textContent = summary.run_id; $('selectedMeta').textContent = `${summary.track_id || '未标注赛道'} · ${summary.status || 'unknown'} · ${summary.timestamp || '无时间'}`;
+      $('export').disabled = false; renderMetrics(detail.summary); drawTrajectory(state.trajectory); drawReplay(replay); renderDiagnosis(detail.report); renderDetail(); setStatus('实验已加载。');
+    } catch (error) {
+      if (requestId !== state.requestId) return;
+      state.report = null; state.trajectory = []; state.replay = null; renderCodex(null);
+      $('metrics').innerHTML = ''; renderDiagnosis(null); renderDetail(); drawTrajectory([]); drawReplay(null); $('export').disabled = true;
+      setStatus(error.message, true);
+    }
+  }
+  async function exportReport() {
+    if (!state.selected) return;
+    setStatus('正在保存分析报告...');
+    try {
+      const value = await request('/api/export-report', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ root: state.root, run_id: state.selected.run_id }) });
+      setStatus(`报告已写入 ${value.path}`);
+    } catch (error) { setStatus(error.message, true); }
+  }
+  async function runWorkflow(endpoint, body = {}) {
+    if (!state.selected) return setStatus('请先选择一个 run。', true);
+    setStatus(`正在执行 ${endpoint}...`);
+    try {
+      const value = await request(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({root: state.root, run_dir: state.selected.run_id, ...body})
+      });
+      $('detail').textContent = JSON.stringify(value, null, 2);
+      renderAgent(value);
+      state.tab = 'report';
+      setStatus(`${endpoint} 已完成，仅生成离线结果。`);
+    } catch (error) { setStatus(error.message, true); }
+  }
+  async function health() {
+    try {
+      const value = await request('/api/health');
+      if (value.experiments_root) rootInput.value = value.experiments_root;
+      setStatus(`服务正常，版本 ${value.version}，仅离线模式。`);
+      return value;
+    }
+    catch (error) { setStatus(error.message, true); }
+  }
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  $('scan').addEventListener('click', scan); $('health').addEventListener('click', health); $('export').addEventListener('click', exportReport);
+  $('validateRun').addEventListener('click', () => runWorkflow('/api/validate'));
+  $('analyzeRun').addEventListener('click', () => runWorkflow('/api/analyze'));
+  $('orchestrateRun').addEventListener('click', () => runWorkflow('/api/orchestrate'));
+  $('optimizerRun').addEventListener('click', () => runWorkflow('/api/optimizer'));
+  $('sandboxRun').addEventListener('click', () => runWorkflow('/api/sandbox/replay'));
+  $('sessionRun').addEventListener('click', () => runWorkflow('/api/agent/session'));
+  document.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => {
+    state.tab = button.dataset.tab; document.querySelectorAll('[data-tab]').forEach((item) => item.classList.toggle('active', item === button)); renderDetail();
+  }));
+  health().finally(scan);
+</script>
+</body>
+</html>

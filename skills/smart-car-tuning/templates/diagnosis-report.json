@@ -1,0 +1,63 @@
+{
+  "schema_version": "smart-car-offline/v1",
+  "record_type": "DiagnosisReport",
+  "report_id": "diagnosis-YYYY-NNNN",
+  "run_ids": [],
+  "created_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "diagnosis_level": "blocked",
+  "trajectory_layer_status": "unavailable",
+  "primary_hypothesis": {
+    "id": "H0",
+    "statement": "",
+    "category": "unknown",
+    "prior": "none",
+    "type": "hypothesis",
+    "status": "to_be_tested",
+    "supporting_evidence": [],
+    "contradicting_evidence": [],
+    "confidence": 0.0,
+    "assumptions": [],
+    "disambiguation_experiment": null
+  },
+  "alternative_hypotheses": [],
+  "evidence": [],
+  "missing_data": [],
+  "recommended_action": {
+    "type": "blocked_pending_data",
+    "priority": "high",
+    "objective": "",
+    "scope": "offline_only",
+    "variables": [],
+    "keep_fixed": [],
+    "reason": ""
+  },
+  "optimizer_request": null,
+  "candidate_parameters": [],
+  "expected_change": [],
+  "stop_conditions": [],
+  "rollback_config": {
+    "baseline_parameter_version": null,
+    "baseline_vehicle_profile_version": null,
+    "restore_files": [],
+    "reason": "",
+    "human_review_required": true
+  },
+  "confidence_basis": {
+    "observed": [],
+    "inferred": [],
+    "proposed": [],
+    "uncertainty": []
+  },
+  "references": [],
+  "knowledge_layers": {
+    "theory": [],
+    "experience": [],
+    "vehicle_fact": [],
+    "hypothesis": [],
+    "simulation_result": []
+  },
+  "authority": {
+    "real_vehicle_action_allowed": false,
+    "requires_human_review": true
+  }
+}
