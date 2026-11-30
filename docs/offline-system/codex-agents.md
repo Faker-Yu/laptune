@@ -16,4 +16,6 @@ python3 experiment-studio/qa/codex_cli_runner.py \
 
 省略 `--execute` 时只准备输入。真正的模型会话需要联网，也可能消耗账户额度。`analysis-report.json` 等程序规则报告与 `codex-report.md` 模型报告独立记录。
 
+在 Codex CLI `0.171.0-alpha.13.2` 上，实测 `exec --json` 可能省略自定义角色的启动事件。审计脚本缺少事件时会标记未验证。复核时可用 `events.jsonl` 首条 `thread.started` 的会话编号，在本机 Codex 会话日志里配对检查 `spawn_agent` 调用、返回值与各层归档的时间顺序。会话日志可能含实验内容，公开报告只需记录核验结论。
+
 本地安装了沙盒和 Playwright Chromium 后，可用 `python3 -m smart_car_studio.cli codex-sandbox <实验目录>` 运行 Rapier 原生扰动趋势。适配器自动定位仓库内的沙盒。左右轮 PI 候选与 Rapier 控制器的数值对应仍待标定。
