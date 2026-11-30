@@ -7,4 +7,6 @@
 - 可选 Codex 分层分析归档观察、诊断、候选审查与安全复核。
 - 公开合成案例包含 15 组配对复测。速度误差全部下降，横向误差全部上升，候选被拒绝。
 
-直接运行[在线沙盒](https://a0984076234-byte.github.io/laptune/)，或下载 `laptune-v0.1.0-demo.zip`，配合仓库中的[案例报告](https://github.com/a0984076234-byte/laptune/blob/main/docs/demo-report.md)检查原始观测和回滚快照。数值结论对应合成车辆，实车标定和验证尚待进行。
+直接运行[在线沙盒](https://a0984076234-byte.github.io/laptune/)，或下载 `laptune-v0.1.0-demo.zip`，配合仓库中的[快速开始](https://github.com/a0984076234-byte/laptune#本地跑完整实验)与[案例报告](https://github.com/a0984076234-byte/laptune/blob/main/docs/demo-report.md)检查原始观测和回滚快照。
+
+[验收记录](https://github.com/a0984076234-byte/laptune/blob/main/docs/verification.md)涵盖工作台、优化器、沙盒与模型会话。完整模型角色链和实车验证仍待验收。

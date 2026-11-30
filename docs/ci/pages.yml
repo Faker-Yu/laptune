@@ -33,7 +33,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm build
           cp ../LICENSE ../THIRD_PARTY_NOTICES.md dist/
-          cp -R ../docs/licenses dist/licenses
+          cp -R ../docs/licenses dist/docs/licenses
       - uses: actions/upload-pages-artifact@v3
         with:
           path: camera-car-sandbox/dist

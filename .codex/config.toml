@@ -1,4 +1,4 @@
 [features]
-multi_agent = true
+multi_agent_v2 = true
 
 # 角色从本目录的 agents/*.toml 自动发现。并发上限沿用用户级配置。

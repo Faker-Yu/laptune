@@ -321,7 +321,9 @@ def _prompt(public_dir: Path) -> str:
         "skills/smart-car-tuning/SKILL.md 的离线 Codex 分层流程，先质量门，"
         "再依次调用 trajectory_analyst、control_diagnostician，参数问题且双门通过才执行 "
         "codex-optimize 和 candidate_reviewer，最后 safety_reviewer；使用 codex-record/"
-        "codex-failed/codex-summary 留痕。不要用通用 optimize。输出简短验收结论。"
+        "codex-failed/codex-summary 留痕。若缺少角色调用工具，立即用 codex-failed 和 "
+        "codex-summary 记录，禁止主会话撰写或代填角色的分析。不要用通用 optimize。"
+        "输出简短验收结论。"
     )
 
 
