@@ -1,6 +1,6 @@
 # LapTune
 
-[简体中文](README.md) · [Interactive sandbox](https://a0984076234-byte.github.io/laptune/) · [Release](https://github.com/a0984076234-byte/laptune/releases/tag/v0.1.0)
+[简体中文](README.md) · [Interactive sandbox](https://faker-yu.github.io/laptune/) · [Release](https://github.com/Faker-Yu/laptune/releases/tag/v0.1.0)
 
 LapTune is an offline experiment lab for learning and evaluating camera-guided race-car tuning. It combines a telemetry workbench, an optional evidence-driven Codex diagnosis workflow, a deterministic parameter optimizer, and a Three.js/Rapier sandbox.
 

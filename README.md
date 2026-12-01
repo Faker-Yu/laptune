@@ -4,9 +4,9 @@
 
 LapTune 把赛道调试做成可回放、可复现的工程实验。它从俯拍轨迹、车载视觉、编码器和 IMU 日志出发，围绕异常提出假设，选择最小区分实验，再用受约束的搜索和独立复测决定候选参数能否保留。第一站是摄像头组竞赛智能车，长期目标是让小型机器人也能把调试经验沉淀为可共享的实验和证据。
 
-[**在线玩沙盒**](https://a0984076234-byte.github.io/laptune/) · [**本地跑完整实验**](#本地跑完整实验) · [**查看调参报告**](docs/demo-report.md) · [English](README.en.md)
+[**在线玩沙盒**](https://faker-yu.github.io/laptune/) · [**本地跑完整实验**](#本地跑完整实验) · [**查看调参报告**](docs/demo-report.md) · [English](README.en.md)
 
-[![LapTune 沙盒实录。车辆在环岛行驶，右侧显示车载检测图，下方显示实时转向响应。](docs/assets/sandbox-desktop.png)](https://a0984076234-byte.github.io/laptune/)
+[![LapTune 沙盒实录。车辆在环岛行驶，右侧显示车载检测图，下方显示实时转向响应。](docs/assets/sandbox-desktop.png)](https://faker-yu.github.io/laptune/)
 
 <sub>浏览器实时运行截图。环岛为固定方向的教学场景。</sub>
 
@@ -50,7 +50,7 @@ flowchart LR
 Python 3.9+ 即可复现公开案例，无需安装 Python 第三方包或配置模型账户。
 
 ```sh
-git clone https://github.com/a0984076234-byte/laptune.git
+git clone https://github.com/Faker-Yu/laptune.git
 cd laptune
 export PYTHONPATH=experiment-studio
 python3 demo/reproduce.py artifacts/laptune-demo
@@ -62,7 +62,7 @@ python3 -m smart_car_studio.server --port 8765 \
 
 - 运行本地物理实验见[沙盒手册](camera-car-sandbox/README.md)。
 - 配置了 Codex 的用户可运行可选的[三层模型分析](docs/offline-system/codex-agents.md)。模型服务需联网。
-- [下载首版和公开案例](https://github.com/a0984076234-byte/laptune/releases/tag/v0.1.0) · [查看验收记录](docs/verification.md) · [浏览理论与经验来源](docs/research/tuning/README.md)
+- [下载首版和公开案例](https://github.com/Faker-Yu/laptune/releases/tag/v0.1.0) · [查看验收记录](docs/verification.md) · [浏览理论与经验来源](docs/research/tuning/README.md)
 
 ## 当前状态
 

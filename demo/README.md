@@ -7,4 +7,4 @@
 - `retest/` 包含三种赛道、五个新种子的 30 次公开运行。
 - `report.json` 包含 15 组配对指标、停止条件和回滚配置位置。各运行目录仅包含公开模拟观测。
 
-数据依据为确定性 Python 合成车辆。详细解读、快速开始和源码见 [LapTune 项目首页](https://github.com/a0984076234-byte/laptune)。
+数据依据为确定性 Python 合成车辆。详细解读、快速开始和源码见 [LapTune 项目首页](https://github.com/Faker-Yu/laptune)。
